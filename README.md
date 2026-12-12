@@ -3,7 +3,7 @@ A cybersecurity proof of concept using the Compellio Registry API to verify digi
 
 ED Team · BlockJump Kosovo 2026 · Challenge 3
 
-[70-second captioned demo](demo/walkthrough.mp4) · [Draft report](docs/report.pdf) · [Validation checklist](docs/checklist.md)
+[72-second captioned demo](demo/walkthrough.mp4) · [BlockJump report](docs/report.pdf) · [Validation checklist](docs/checklist.md)
 
 ## Run locally
 
@@ -18,7 +18,7 @@ LIVE=1 .venv/bin/python -m pytest -q
 .venv/bin/python -m uvicorn backend.app:app
 ```
 
-Windows PowerShell
+Windows PowerShell (execution unverified)
 
 ```powershell
 py -3.12 -m venv .venv
@@ -37,7 +37,7 @@ With the app running, execute `.venv/bin/python tests/browser.py` on Linux with 
 
 Stop FastAPI with Ctrl+C. Stop Docker with `docker compose -f infra/upstream/docker-compose.yml -f infra/compose.yaml stop`. Preserve both Docker volumes and vault.sqlite together. Run infra/start.py again before restarting FastAPI.
 
-## Two-minute scenario
+## Suggested two-minute live presentation
 
 1. 0–25s. Show the timestamp in demo/original.txt. Register it under Ana. Point out the returned TAR and pending file check.
 2. 25–50s. Verify original.txt. Compare file and Registry outcomes. Independent chain validation remains unchecked.
