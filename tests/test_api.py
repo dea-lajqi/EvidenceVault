@@ -56,7 +56,16 @@ def test_live(monkeypatch):
     assert api.get(path+"/history/1").json()["data"] == item["data"]
     assert api.get(path+"/history/2").json()["data"]["owner"] == "Ben"
     assert send(path+"/verify").json()["report"]["registry"] == "Matched"
-    monkeypatch.setattr(vault, "base", "http://127.0.0.1:1")
-    failed = send(path+"/verify").json()
+    with monkeypatch.context() as patch:
+        patch.setattr(vault, "base", "http://127.0.0.1:1")
+        failed = send(path+"/verify").json()
     assert failed["report"]["registry"] != "Matched"
     assert len(failed["audit"]) == 6
+
+    # Damage only the local copy in the test database.
+    with vault.session() as conn:
+        conn.execute("UPDATE records SET body=json_set(body, '$.checksum', ?)",
+                     ("0x" + "0" * 64,))
+    assert send(path+"/verify").json()["report"]["registry"] != "Matched"
+    next_move = dict(previous="Ben", target="Ana", reason="Return", version=2)
+    assert api.post(path+"/transfer", json=next_move).status_code == 502

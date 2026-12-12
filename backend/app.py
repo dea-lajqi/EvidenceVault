@@ -118,6 +118,12 @@ def register(filename: str, owner: str, upload=Depends(digest)):
 Text = Annotated[str, StringConstraints(max_length=140)]
 
 
+def check_latest(item):
+    latest = registry("GET", item["data"], item["version"], item["id"])
+    if latest["checksum"] != item.get("checksum"):
+        raise HTTPException(502, "Stored checksum differs from the Registry.")
+
+
 class Transfer(BaseModel):
     previous: Text
     target: Text
@@ -134,7 +140,7 @@ def transfer(key: str, move: Transfer):
         if (move.version != item["version"] or data["owner"] != move.previous
                 or target.casefold() == move.previous.casefold()):
             raise HTTPException(409, "Stale or invalid custody transition. Refresh the record.")
-        registry("GET", data, item["version"], item["id"])
+        check_latest(item)
         data["transfers"].append(dict(previous=move.previous, target=target,
                                       reason=clean(move.reason), time=now()))
         data["owner"] = target
@@ -161,12 +167,12 @@ def verify(key: str, upload=Depends(digest)):
         item = load(conn, key)
         data = item["data"]
         try:
-            registry("GET", data, item["version"], item["id"])
+            check_latest(item)
             result = "Matched"
         except HTTPException as error:
             result = error.detail
         report = dict(evidence=key, timestamp=now(), tar=item["id"], version=item["version"],
-                      checksum=item["checksum"], registered=data["sha256"], uploaded=upload[0],
+                      checksum=item.get("checksum"), registered=data["sha256"], uploaded=upload[0],
                       file="Matched" if upload[0] == data["sha256"] else "Tampered",
                       registry=result, blockchain="Not independently checked")
         item["report"] = report

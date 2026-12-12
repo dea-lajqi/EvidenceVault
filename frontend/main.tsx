@@ -85,7 +85,8 @@ function App() {
   const i = items.find((x) => x.data.id === key) || items[0],
     d = i?.data,
     path = root + "/" + d?.id,
-    r = i?.report;
+    lastReport = i?.report,
+    r = lastReport?.version === i?.version ? lastReport : undefined;
   function choose(k: string) {
     select(k);
     history(undefined);
@@ -288,10 +289,10 @@ function App() {
                     </div>
                     <section>
                       {button("Verify file", <Fingerprint />)}
-                      {r && (
+                      {lastReport && (
                         <a href={path + "/report"} download>
                           <Download />
-                          Report · v{r.version}
+                          Report · v{lastReport.version}
                         </a>
                       )}
                     </section>

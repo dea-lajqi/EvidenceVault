@@ -3,7 +3,7 @@ A cybersecurity proof of concept using the Compellio Registry API to verify digi
 
 ED Team · BlockJump Kosovo 2026 · Challenge 3
 
-[72-second captioned demo](demo/walkthrough.mp4) · [BlockJump report](docs/report.pdf) · [Validation checklist](docs/checklist.md)
+[72-second captioned demo](demo/walkthrough.mp4) · [BlockJump report](docs/report.pdf) · [Validation checklist](docs/checklist.md) · [Final submission links](docs/SUBMISSION.md)
 
 ## Run locally
 
@@ -51,6 +51,6 @@ Stop FastAPI with Ctrl+C. Stop Docker with `docker compose -f infra/upstream/doc
 
 The API streams binary uploads, rejects empty or oversized files, sanitizes names and discards content after hashing. It sends RFC 8785 bytes because upstream hashes the supplied JSON representation. POST /api/v1/TAR and PUT /api/v1/TAR/{id} must return 201, matching metadata, checksum and expected version. GET /api/v1/TAR/{id} reads latest. GET /api/v1/TAR/version/{id}:{number} uses a colon confirmed against the controller and live service despite the Swagger description. Historical payloads are compared against the local transfer sequence. Registry success does not independently establish on-chain confirmation.
 
-Local demo only. No authentication, authorization or independent time source. Anyone with access can act under another name. Filenames and names may appear in logs and Registry storage. The local SQLite audit is editable. The verification endpoint records completed comparisons including Registry errors, excluding rejected uploads. The report reflects the last comparison at its stated version. No signed export or independent blockchain reader. The chain is a resettable test network. Keep all services private.
+Local demo only. No authentication, authorization or independent time source. Anyone with access can act under another name. Filenames and names may appear in logs and Registry storage. The local SQLite audit is editable. The verification endpoint records completed comparisons including Registry errors, excluding rejected uploads. The report reflects the last comparison at its stated version. After transfer, the current version shows pending checks until verified again. A stored checksum mismatch prevents a Registry match and blocks transfer. No signed export or independent blockchain reader. The chain is a resettable test network. Keep all services private.
 
 Use one app instance as sole writer. An in-process lock and latest-record check guard custody transitions. External writes and failures between remote write and local commit are not atomic. After uncertain writes inspect Swagger and Registry data before retrying. A timeout can leave an orphan record. Keep original evidence elsewhere. This prototype neither stores it nor establishes its provenance.
