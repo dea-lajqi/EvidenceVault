@@ -1,5 +1,5 @@
 # EvidenceVault
-A cybersecurity proof of concept using the Compellio Registry API to verify digital evidence integrity, detect tampering, and maintain a traceable chain of custody.
+This is a cybersecurity proof of concept using the Compellio Registry API to verify digital evidence integrity, detect tampering, and maintain a traceable chain of custody.
 
 ED Team · BlockJump Kosovo 2026 · Challenge 3
 
