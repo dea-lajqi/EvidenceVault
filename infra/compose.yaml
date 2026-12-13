@@ -1,0 +1,11 @@
+name: evidencevault
+services:
+  registry-api:
+    image: ghcr.io/compellio/dcap-web:v0.0.9
+    environment:
+      NO_PROXY: ethereum,localhost,127.0.0.1
+      no_proxy: ethereum,localhost,127.0.0.1
+    ports: !override ["127.0.0.1:8080:8080"]
+  ethereum:
+    ports: !reset []
+    command: ["--host","0.0.0.0","--state","/state/anvil.json","--preserve-historical-states","--silent"]
