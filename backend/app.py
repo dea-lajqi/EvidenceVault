@@ -18,6 +18,10 @@ from pydantic import BaseModel, StringConstraints
 from typing import Annotated
 
 app = FastAPI(title="EvidenceVault")
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "service": "EvidenceVault"}
 base = os.getenv("REGISTRY_URL", "http://127.0.0.1:8080/api/v1/TAR").rstrip("/")
 db = os.getenv("VAULT_DB", "vault.sqlite")
 limit = 10 * 1024 * 1024
